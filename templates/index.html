@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Loan Prediction | Futuristic Fintech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <main class="container">
+    <section class="glass-card">
+      <header class="heading-wrap">
+        <p class="badge">AI Fintech Decision Engine</p>
+        <h1>Loan Prediction Assistant</h1>
+        <p class="subtitle">Live Prediction Through Trained ML Model (loanmodel.pkl)</p>
+      </header>
+
+      <form id="loanForm" class="form-grid">
+        <div class="field">
+          <label>Gender</label>
+          <select name="Gender" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Married</label>
+          <select name="Married" required>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Dependents</label>
+          <select name="Dependents" required>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3+">3+</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Education</label>
+          <select name="Education" required>
+            <option value="Graduate">Graduate</option>
+            <option value="Not Graduate">Not Graduate</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Self Employed</label>
+          <select name="Self_Employed" required>
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Applicant Income</label>
+          <input type="number" name="ApplicantIncome" min="0" placeholder="e.g. 5000" required />
+        </div>
+
+        <div class="field">
+          <label>Coapplicant Income</label>
+          <input type="number" name="CoapplicantIncome" min="0" placeholder="e.g. 2000" required />
+        </div>
+
+        <div class="field">
+          <label>Loan Amount</label>
+          <input type="number" name="LoanAmount" min="1" placeholder="e.g. 120" required />
+        </div>
+
+        <div class="field">
+          <label>Loan Amount Term</label>
+          <input type="number" name="Loan_Amount_Term" min="1" placeholder="e.g. 360" required />
+        </div>
+
+        <div class="field">
+          <label>Credit History</label>
+          <select name="Credit_History" required>
+            <option value="1">1 (Good)</option>
+            <option value="0">0 (Poor)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Property Area</label>
+          <select name="Property_Area" required>
+            <option value="Urban">Urban</option>
+            <option value="Semiurban">Semiurban</option>
+            <option value="Rural">Rural</option>
+          </select>
+        </div>
+
+        <button type="submit" id="predictBtn">Predict Loan Eligibility</button>
+      </form>
+
+      <section id="resultCard" class="result-card hidden" aria-live="polite">
+        <div class="loader hidden" id="loader"></div>
+        <h2 id="resultTitle">Prediction Result</h2>
+        <p id="resultStatus"></p>
+        <p id="confidence"></p>
+        <p id="explanation"></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
